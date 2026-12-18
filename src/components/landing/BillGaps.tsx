@@ -30,6 +30,13 @@ const BILL_LINES: { label: string; detail: string; amount: string; gap: GapId }[
   { label: 'Taxes and fees', detail: 'Pass-through', amount: '148.16', gap: 'fees' },
 ]
 
+const GAP_TITLES: Record<GapId, string> = Object.fromEntries(
+  GAPS.map((gap) => [gap.id, gap.title]),
+) as Record<GapId, string>
+
+const toNumber = (amount: string) => Number(amount.replace(/,/g, ''))
+const TOTAL = BILL_LINES.reduce((sum, line) => sum + toNumber(line.amount), 0)
+
 export function BillGaps() {
   const [active, setActive] = useState<GapId>('peak')
 
@@ -80,23 +87,54 @@ export function BillGaps() {
               <p className="text-right text-sm text-zinc-500">One month</p>
             </div>
 
-            <ul>
+            <ul className="py-2">
               {BILL_LINES.map((line) => {
                 const lit = line.gap === active
+                const share = Math.round((toNumber(line.amount) / TOTAL) * 100)
                 return (
                   <li
                     key={line.label}
-                    className={`-mx-3 flex items-baseline justify-between gap-4 rounded-lg px-3 py-4 transition-[background-color,color,transform,box-shadow] duration-300 ease-out ${lit ? 'scale-[1.015] shadow-[0_12px_30px_-14px_rgba(0,47,167,0.7)]' : ''} ${
-                      lit ? 'bg-[#002FA7] text-white' : 'text-zinc-400'
+                    className={`-mx-3 rounded-lg px-3 py-4 transition-[background-color,color,transform,box-shadow] duration-300 ease-out ${
+                      lit
+                        ? 'scale-[1.015] bg-[#002FA7] text-white shadow-[0_12px_30px_-14px_rgba(0,47,167,0.7)]'
+                        : 'text-zinc-400'
                     }`}
                   >
-                    <span>
-                      <span className={`block text-base font-medium ${lit ? 'text-white' : 'text-zinc-700'}`}>{line.label}</span>
-                      <span className={`block text-sm ${lit ? 'text-white/70' : 'text-zinc-400'}`}>{line.detail}</span>
-                    </span>
-                    <span className={`text-base font-medium tabular-nums ${lit ? 'text-white' : 'text-zinc-700'}`}>
-                      ${line.amount}
-                    </span>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                        <span className={`text-base font-medium transition-colors duration-300 ${lit ? 'text-white' : 'text-zinc-700'}`}>
+                          {line.label}
+                        </span>
+                        <span
+                          className={`rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-medium text-white transition-[opacity,transform] duration-300 ease-out ${
+                            lit ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-0.5 opacity-0'
+                          }`}
+                          aria-hidden={!lit}
+                        >
+                          {GAP_TITLES[line.gap]}
+                        </span>
+                      </span>
+                      <span className={`text-base font-medium tabular-nums transition-colors duration-300 ${lit ? 'text-white' : 'text-zinc-700'}`}>
+                        ${line.amount}
+                      </span>
+                    </div>
+                    <div className="mt-2 flex items-center gap-3">
+                      <span className={`w-24 shrink-0 text-sm transition-colors duration-300 ${lit ? 'text-white/70' : 'text-zinc-400'}`}>
+                        {line.detail}
+                      </span>
+                      <span
+                        className={`h-1 flex-1 overflow-hidden rounded-full transition-colors duration-300 ${lit ? 'bg-white/20' : 'bg-zinc-200'}`}
+                        aria-hidden
+                      >
+                        <span
+                          className={`block h-full rounded-full transition-[width,background-color] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] ${lit ? 'bg-white' : 'bg-zinc-400'}`}
+                          style={{ width: `${share}%` }}
+                        />
+                      </span>
+                      <span className={`w-9 text-right text-sm tabular-nums transition-colors duration-300 ${lit ? 'text-white/70' : 'text-zinc-400'}`}>
+                        {share}%
+                      </span>
+                    </div>
                   </li>
                 )
               })}

@@ -42,7 +42,7 @@ export function HeroSection() {
 
       <p className="mx-auto w-full max-w-7xl px-6 pb-8 text-sm leading-6 text-zinc-400 lg:px-10 lg:text-right">
         <span className="lg:ml-auto lg:block lg:max-w-xs">
-          One building&apos;s electricity use across a year. The bright spikes are the few hours
+          One building&apos;s electricity use across a year. The high ridges are the few hours
           that push the bill up.
         </span>
       </p>
