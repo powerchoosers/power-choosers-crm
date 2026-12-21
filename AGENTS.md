@@ -71,7 +71,8 @@ The public site is a small set of pages:
 - `/contact`
 - `/bill-debugger` - shown to visitors as "Review my bill"; the primary call to action
 - `/book` - "Book a call"
-- `/portal` - client sign in. Split screen: dark brand panel, light sign-in form. Own layout, no `PublicShell`.
+- Client sign in: the header, phone menu and footer links go to the Loadline client portal at `https://portal.nodalpoint.io` (`CLIENT_PORTAL_URL` in `src/components/landing/links.ts`), a separate site with its own accounts.
+- `/portal` - the older client sign in, no longer linked from the public site but still working for clients invited from the CRM. Split screen: dark brand panel, light sign-in form. Own layout, no `PublicShell`.
 - `/client` - the signed-in client dashboard. Same fonts, colours, buttons and motion as the public site, on a light `bg-zinc-100` page with white panels and a dark welcome band. Own header (logo, account, sign out). It needs a signed-in Supabase user, so it cannot be opened in the `public-site-preview` setup without a real `.env.local`. See "Client portal" below.
 - `/privacy`, `/terms`
 

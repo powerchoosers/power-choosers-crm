@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { CLIENT_PORTAL_URL } from './links'
 
 const NAV_ITEMS = [
   { label: 'How it works', href: '/how-it-works' },
@@ -133,7 +134,7 @@ export function LandingHeader({ tone: initialTone = 'light' }: { tone?: Tone }) 
 
           <div className="flex items-center gap-2 sm:gap-4">
             <Link
-              href="/portal"
+              href={CLIENT_PORTAL_URL}
               className={`np-link hidden rounded-sm py-1 text-sm font-medium transition-colors duration-200 sm:block ${linkColor} ${focusRing}`}
             >
               Sign in
@@ -179,7 +180,7 @@ export function LandingHeader({ tone: initialTone = 'light' }: { tone?: Tone }) 
             transition={{ duration: reduceMotion ? 0 : 0.25, ease: EASE }}
           >
             <nav className="flex flex-1 flex-col overflow-y-auto px-6 pb-10 pt-24" aria-label="Mobile">
-              {[...NAV_ITEMS, { label: 'Sign in', href: '/portal' }].map((item, index) => (
+              {[...NAV_ITEMS, { label: 'Sign in', href: CLIENT_PORTAL_URL }].map((item, index) => (
                 <motion.div
                   key={item.href}
                   initial={reduceMotion ? false : { opacity: 0, y: 18, filter: 'blur(8px)' }}

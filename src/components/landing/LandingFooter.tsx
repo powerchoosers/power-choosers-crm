@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { CLIENT_PORTAL_URL } from './links'
 
 const NAV_GROUPS = [
   {
@@ -7,7 +8,7 @@ const NAV_GROUPS = [
     links: [
       { label: 'Review my bill', href: '/bill-debugger' },
       { label: 'Book a call', href: '/book' },
-      { label: 'Client sign in', href: '/portal' },
+      { label: 'Client sign in', href: CLIENT_PORTAL_URL },
     ],
   },
   {
