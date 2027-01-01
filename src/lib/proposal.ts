@@ -563,7 +563,7 @@ export async function generateProposalPdfBytes(
   textBlock(page, profile?.jobTitle || 'DIRECTOR OF ENERGY ARCHITECTURE', margin + 56, 42, 190, regular, 8.5, muted, 9)
   textBlock(
     page,
-    `${profile?.city || 'Fort Worth'}, ${profile?.state || 'TX'} · ${profile?.email || 'l.patterson@nodalpoint.io'} · ${profile?.selectedPhoneNumber || '+1 (817)-518-2151'}`,
+    `${profile?.city || 'Fort Worth'}, ${profile?.state || 'TX'} · ${profile?.email || 'l.patterson@nodalpoint.io'} · ${profile?.selectedPhoneNumber || '+1 (832) 554-1178'}`,
     margin + 56,
     28,
     260,

@@ -53,8 +53,8 @@ export function LandingFooter() {
                 </a>
               </li>
               <li>
-                <a href="tel:+18178093367" className={linkClass}>
-                  (817) 809-3367
+                <a href="tel:+18325541178" className={linkClass}>
+                  (832) 554-1178
                 </a>
               </li>
               <li>

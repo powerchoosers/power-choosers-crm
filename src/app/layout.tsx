@@ -67,7 +67,7 @@ const SCHEMA_ORG = {
   sameAs: ['https://www.linkedin.com/company/nodal-point/'],
   contactPoint: {
     '@type': 'ContactPoint',
-    telephone: '+1-817-809-3367',
+    telephone: '+1-832-554-1178',
     contactType: 'customer service',
     email: 'signal@nodalpoint.io',
     areaServed: 'US-TX',

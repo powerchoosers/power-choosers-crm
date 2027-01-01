@@ -354,7 +354,7 @@ function generatePostHTML(post, recentPosts = [], authorInfo = null) {
             <div>
                 <h4 style="font-weight:700;margin-bottom:16px;font-size:16px">Contact</h4>
                 <div style="display:flex;flex-direction:column;gap:8px">
-                    <a href="tel:+18178093367" style="color:var(--muted);font-size:14px">+1 (817) 809-3367</a>
+                    <a href="tel:+18325541178" style="color:var(--muted);font-size:14px">+1 (832) 554-1178</a>
                     <a href="mailto:info@powerchoosers.com" style="color:var(--muted);font-size:14px">info@powerchoosers.com</a>
                 </div>
             </div>

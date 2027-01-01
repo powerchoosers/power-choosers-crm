@@ -47,7 +47,7 @@ export default function FoundryTemplate({
 
     const name = [profile?.firstName, profile?.lastName].filter(Boolean).join(' ') || 'Lewis Patterson'
     const title = profile?.jobTitle || 'Director of Energy Architecture'
-    const phone = profile?.selectedPhoneNumber || '+1 (817) 809-3367'
+    const phone = profile?.selectedPhoneNumber || '+1 (832) 554-1178'
     const location = [profile?.city, profile?.state].filter(Boolean).join(', ') || 'Fort Worth, TX'
     const photoUrl = profile?.hostedPhotoUrl || profile?.photoURL || ''
     const linkedinUrl = profile?.linkedinUrl || 'https://linkedin.com/company/nodal-point'

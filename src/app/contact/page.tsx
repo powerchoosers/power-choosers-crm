@@ -180,8 +180,8 @@ export default function Contact() {
                 <div>
                   <dt className="text-sm text-zinc-500">Phone</dt>
                   <dd className="mt-1">
-                    <a href="tel:+18178093367" className={contactLinkClass}>
-                      +1 (817) 809-3367
+                    <a href="tel:+18325541178" className={contactLinkClass}>
+                      +1 (832) 554-1178
                     </a>
                   </dd>
                 </div>

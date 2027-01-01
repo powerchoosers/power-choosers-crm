@@ -90,7 +90,7 @@ export function generateNodalSignature(profile: UserProfile, user: any, isDarkMo
 
   // Phone: selected number for calls (from Settings)
   const phone = profile.selectedPhoneNumber ||
-    (profile.twilioNumbers && profile.twilioNumbers.length > 0 ? profile.twilioNumbers[0].number : '+1 (817) 809-3367')
+    (profile.twilioNumbers && profile.twilioNumbers.length > 0 ? profile.twilioNumbers[0].number : '+1 (832) 554-1178')
 
   const city = profile.city || ''
   const state = profile.state || ''
@@ -192,7 +192,7 @@ export function generateForensicSignature(
   const websiteDomain = website.domain;
   const websiteUrl = website.url;
   const phone = profile.selectedPhoneNumber ||
-    (profile.twilioNumbers && profile.twilioNumbers.length > 0 ? profile.twilioNumbers[0].number : '+1 (817) 809-3367')
+    (profile.twilioNumbers && profile.twilioNumbers.length > 0 ? profile.twilioNumbers[0].number : '+1 (832) 554-1178')
 
   // Theme-aware colors — dark mode for UI preview, light mode for outgoing emails
   const NODAL_BLUE = isDarkMode ? '#6b8eff' : '#002FA7';

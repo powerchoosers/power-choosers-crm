@@ -147,7 +147,7 @@ export default function TermsOfService() {
       sections={SECTIONS}
       note={
         <p>
-          Questions about these terms? Contact us at <a href="mailto:signal@nodalpoint.io">signal@nodalpoint.io</a> or call +1 (817) 809-3367.
+          Questions about these terms? Contact us at <a href="mailto:signal@nodalpoint.io">signal@nodalpoint.io</a> or call +1 (832) 554-1178.
         </p>
       }
       related={[
